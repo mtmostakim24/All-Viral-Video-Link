@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>All Viral Video Link - Premium Unlock System</title>
+  <title>All Viral Video Link</title>
   <style>
-    /* ========== CSS RESET & BASE ========== */
+    /* ========== RESET & VARIABLES ========== */
     :root {
       --bg: #0a0e17;
-      --bg-card: #121a28;
+      --bg-card: #111827;
       --bg-card-hover: #182234;
-      --text: #ffffff;
+      --text: #fff;
       --text-muted: #a0aab8;
       --border: #2a3446;
       --accent: #f59e0b;
@@ -18,19 +18,13 @@
       --green: #10b981;
       --green-hover: #059669;
       --red: #ef4444;
-      --shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      --shadow: 0 8px 30px rgba(0,0,0,0.6);
       --radius: 14px;
       --radius-sm: 8px;
       --transition: all 0.3s ease;
       --font: 'Segoe UI', 'Noto Sans Bengali', Tahoma, Geneva, Verdana, sans-serif;
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: var(--font);
       background: var(--bg);
@@ -44,7 +38,7 @@
     .site-header {
       background: #0d1420;
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 16px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -57,21 +51,28 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 1.6rem;
-      font-weight: 700;
+      gap: 12px;
       text-decoration: none;
       color: #fff;
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
     }
     .logo-icon {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       background: linear-gradient(135deg, #f59e0b, #ef4444);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
+    }
+    .logo-text {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     .nav {
       display: flex;
@@ -102,7 +103,7 @@
     .hero img {
       width: 100%;
       height: auto;
-      max-height: 350px;
+      max-height: 380px;
       object-fit: cover;
       border-radius: var(--radius);
       border: 1px solid var(--border);
@@ -111,19 +112,20 @@
     }
     .hero img:hover {
       transform: scale(1.01);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.8);
     }
     .hero h1 {
-      font-size: 2.2rem;
+      font-size: 2.5rem;
       margin: 20px 0 8px;
       background: linear-gradient(135deg, #f59e0b, #ef4444);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
     }
     .hero p {
       color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 600px;
+      font-size: 1.1rem;
+      max-width: 700px;
       margin: 0 auto;
     }
 
@@ -154,58 +156,9 @@
       background: var(--bg-card-hover);
       border-color: #3e4c63;
       transform: translateY(-4px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.7);
     }
 
-    /* Ad slots (2 small ads above each card) */
-    .ad-slots {
-      display: flex;
-      gap: 8px;
-      padding: 10px 12px;
-      background: #0b111d;
-      border-bottom: 1px solid var(--border);
-    }
-    .ad-slot {
-      flex: 1;
-      height: 80px;
-      background: #0d1420;
-      border: 1.5px dashed #2a3446;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      font-size: 0.7rem;
-      color: #6b7a90;
-      cursor: pointer;
-      transition: var(--transition);
-      position: relative;
-      overflow: hidden;
-      padding: 4px;
-      text-align: center;
-    }
-    .ad-slot:hover {
-      border-color: #4a5a78;
-      background: #0f1726;
-    }
-    .ad-slot .ad-label {
-      position: absolute;
-      top: 4px;
-      left: 6px;
-      font-size: 0.55rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #4a5a78;
-    }
-    .ad-slot svg {
-      width: 18px;
-      height: 18px;
-      margin-bottom: 4px;
-      opacity: 0.5;
-    }
-
-    /* Thumbnail */
     .thumb {
       position: relative;
       aspect-ratio: 16/9;
@@ -230,7 +183,7 @@
       transform: translate(-50%, -50%);
       width: 50px;
       height: 50px;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0,0,0,0.7);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -256,7 +209,6 @@
       pointer-events: none;
     }
 
-    /* Card content */
     .card-body {
       padding: 14px 16px 16px;
       display: flex;
@@ -279,14 +231,19 @@
       color: var(--text-muted);
       display: flex;
       gap: 12px;
+      flex-wrap: wrap;
     }
     .video-meta span {
       display: flex;
       align-items: center;
       gap: 4px;
     }
+    .ad-progress {
+      font-weight: 600;
+      color: var(--accent);
+    }
 
-    /* Unlock button */
+    /* ========== BUTTONS ========== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -306,11 +263,11 @@
     .btn-primary {
       background: linear-gradient(135deg, #f59e0b, #ef4444);
       color: #fff;
-      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+      box-shadow: 0 4px 15px rgba(245,158,11,0.3);
     }
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+      box-shadow: 0 6px 20px rgba(245,158,11,0.5);
     }
     .btn-primary:disabled {
       background: #2a3446;
@@ -322,7 +279,7 @@
     .btn-success {
       background: var(--green);
       color: #fff;
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+      box-shadow: 0 4px 15px rgba(16,185,129,0.4);
     }
     .btn-success:hover {
       background: var(--green-hover);
@@ -335,9 +292,9 @@
       animation: pulse 1.5s infinite;
     }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
-      70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(245,158,11,0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(245,158,11,0); }
+      100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); }
     }
     .progress-bar {
       width: 100%;
@@ -345,7 +302,6 @@
       background: #1e293b;
       border-radius: 4px;
       overflow: hidden;
-      margin-top: 4px;
     }
     .progress-fill {
       height: 100%;
@@ -354,31 +310,92 @@
       transition: width 1s linear;
     }
 
-    /* Video player */
-    .player-container {
+    /* ========== FAKE VIDEO OVERLAY ========== */
+    .video-overlay {
       display: none;
-      margin-top: 10px;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #000;
-      aspect-ratio: 16/9;
-      border: 2px solid var(--green);
-    }
-    .player-container.active {
-      display: block;
-      animation: fadeIn 0.5s;
-    }
-    .player-container iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
-      border: none;
+      background: rgba(0,0,0,0.95);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .video-overlay.active {
+      display: flex;
+    }
+    .video-overlay .fake-player {
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 16/9;
+      background: #000;
+      border-radius: 12px;
+      border: 2px solid #2a3446;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
+    }
+    .video-overlay .fake-player:hover {
+      border-color: #4a5a78;
+    }
+    .video-overlay .fake-player .play-big {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      pointer-events: none;
+    }
+    .video-overlay .fake-player .play-big svg {
+      width: 40px;
+      height: 40px;
+      fill: #fff;
+    }
+    .video-overlay .fake-player p {
+      font-size: 1.2rem;
+      color: #fff;
+      pointer-events: none;
+    }
+    .video-overlay .not-available {
+      display: none;
+      text-align: center;
+      background: rgba(239,68,68,0.2);
+      border: 2px solid var(--red);
+      color: #fff;
+      padding: 15px 25px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .video-overlay .close-btn {
+      margin-top: 20px;
+      padding: 10px 25px;
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #2a3446;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .video-overlay .close-btn:hover {
+      background: #2a3446;
     }
 
-    /* Toast */
+    /* ========== TOAST ========== */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -389,7 +406,7 @@
       border-radius: 8px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
-      z-index: 9999;
+      z-index: 10000;
       transform: translateX(120%);
       transition: transform 0.4s ease;
       display: flex;
@@ -404,21 +421,22 @@
     .toast.success { border-left: 4px solid var(--green); }
     .toast.error { border-left: 4px solid var(--red); }
 
-    /* Responsive */
+    /* ========== RESPONSIVE ========== */
     @media (max-width: 600px) {
-      .hero h1 { font-size: 1.5rem; }
+      .hero h1 { font-size: 1.8rem; }
       .video-grid { grid-template-columns: 1fr; }
       .btn { font-size: 0.85rem; padding: 10px 12px; }
+      .logo { font-size: 1.4rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- HEADER -->
   <header class="site-header">
     <a href="#" class="logo">
       <div class="logo-icon">▶</div>
-      <span>ViralHub</span>
+      <span class="logo-text">All Viral Video Link</span>
     </a>
     <nav class="nav">
       <a href="#">Home</a>
@@ -428,20 +446,34 @@
     </nav>
   </header>
 
-  <!-- Hero Section with Image from imgbb -->
+  <!-- HERO SECTION -->
   <div class="hero">
-    <!-- ⚠️ Replace the src below with your own i.ibb.co image link -->
-    <img src="https://i.ibb.co/0VzZ5yN/hero-banner.jpg" alt="Main Banner" />
-    <h1>🔥 All Viral Video Link</h1>
+    <!-- ⚠️ REPLACE src WITH YOUR i.ibb.co IMAGE LINK -->
+    <img src="https://i.ibb.co/0VzZ5yN/hero-banner.jpg" alt="All Viral Video Link Banner" />
+    <h1>All Viral Video Link</h1>
     <p>Watch exclusive premium videos by unlocking them with a few simple ads. No annoying pop-ups – just 5 quick ad views per video!</p>
   </div>
 
-  <!-- Video Grid -->
+  <!-- VIDEO GRID -->
   <main class="grid-container" id="videos">
     <div class="video-grid" id="videoGrid"></div>
   </main>
 
-  <!-- Toast -->
+  <!-- FAKE VIDEO OVERLAY -->
+  <div class="video-overlay" id="videoOverlay">
+    <div class="fake-player" id="fakePlayer">
+      <div class="play-big">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <p>Premium Video</p>
+    </div>
+    <div class="not-available" id="notAvailableMsg">
+      ⚠️ ভিডিও ইজ নট এভেলেবল
+    </div>
+    <button class="close-btn" id="closeOverlay">✕ Close</button>
+  </div>
+
+  <!-- TOAST -->
   <div class="toast" id="toast">
     <span id="toastIcon">✅</span>
     <span id="toastMessage"></span>
@@ -452,123 +484,43 @@
     // CONFIGURATION - EDIT THESE VALUES
     // ============================================================
 
-    /**
-     * 🔴 ADSTERRA DIRECT LINK
-     * Replace with your own Adsterra direct link.
-     * Example: https://www.profitablecpmrate.com/xyz123
-     */
+    /** 🔴 ADSTERRA DIRECT LINK */
     const ADSTERRA_LINK = "https://daily-earning-1.vercel.app";
 
-    /**
-     *🔴 HERO IMAGE URL (i.ibb.co link)
-     * Replace with your actual image link from imgbb.
-     */
-    const HERO_IMAGE_URL = "https://i.ibb.co/0VzZ5yN/hero-banner.jpg";
+    /** 🔴 HERO IMAGE URL (i.ibb.co) */
+   const HERO_IMAGE_URL = "https://i.ibb.co/0VzZ5yN/hero-banner.jpg";
 
-    /**
-     * ⏱️ Number of seconds user must wait after clicking before the ad counts as viewed.
-     * Set to 30 as requested.
-     */
+    /** ⏱️ WAIT SECONDS PER AD (30 as requested) */
     const WAIT_SECONDS = 30;
 
-    /**
-     * 📢 Number of ad views required before video unlocks.
-     * Set to 5 as requested.
-     */
+    /** 📢 ADS REQUIRED TO UNLOCK (5 as requested) */
     const ADS_REQUIRED = 5;
 
-    /**
-     * 🎬 Video data array.
-     * Replace thumbnail and embedUrl with your own.
-     * thumbnail: use i.ibb.co image links
-     * embedUrl: any embeddable video URL (YouTube embed, Vimeo, etc.)
-     */
+    /** 🎬 VIDEO DATA ARRAY (thumbnails from i.ibb.co) */
     const videos = [
-      {
-        id: 1,
-        title: "Viral Video #1: Amazing Street Magic",
-        thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", // replace with actual imgbb link
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "12:45",
-        views: "2.3M views"
-      },
-      {
-        id: 2,
-        title: "Viral Video #2: Epic Fail Compilation",
-        thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg",
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "08:20",
-        views: "5.1M views"
-      },
-      {
-        id: 3,
-        title: "Viral Video #3: Cute Animals",
-        thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg",
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "05:10",
-        views: "10M views"
-      },
-      {
-        id: 4,
-        title: "Viral Video #4: Extreme Sports",
-        thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg",
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "15:30",
-        views: "1.8M views"
-      },
-      {
-        id: 5,
-        title: "Viral Video #5: Cooking Hacks",
-        thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg",
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "07:55",
-        views: "3.6M views"
-      },
-      {
-        id: 6,
-        title: "Viral Video #6: Travel Vlog",
-        thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg",
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "22:15",
-        views: "4.4M views"
-      },
-      {
-        id: 7,
-        title: "Viral Video #7: Tech Review",
-        thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg",
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "18:40",
-        views: "6.2M views"
-      },
-      {
-        id: 8,
-        title: "Viral Video #8: Comedy Skit",
-        thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg",
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "09:25",
-        views: "7.9M views"
-      }
+      { id: 1, title: "Viral Video #1: Amazing Street Magic", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "12:45", views: "2.3M views" },
+      { id: 2, title: "Viral Video #2: Epic Fail Compilation", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "08:20", views: "5.1M views" },
+      { id: 3, title: "Viral Video #3: Cute Animals", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "05:10", views: "10M views" },
+      { id: 4, title: "Viral Video #4: Extreme Sports", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "15:30", views: "1.8M views" },
+      { id: 5, title: "Viral Video #5: Cooking Hacks", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "07:55", views: "3.6M views" },
+      { id: 6, title: "Viral Video #6: Travel Vlog", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "22:15", views: "4.4M views" },
+      { id: 7, title: "Viral Video #7: Tech Review", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "18:40", views: "6.2M views" },
+      { id: 8, title: "Viral Video #8: Comedy Skit", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "09:25", views: "7.9M views" }
     ];
 
     // ============================================================
     // LOCAL STORAGE HELPERS
     // ============================================================
-    const STORAGE_KEY = 'viralhub_ad_counts';
+    const STORAGE_KEY = 'viralhub_ad_counts_v2';
 
     function getAdCounts() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
     }
-
     function saveAdCount(videoId, count) {
       const counts = getAdCounts();
       counts[videoId] = count;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(counts));
     }
-
     function getAdCount(videoId) {
       return getAdCounts()[videoId] || 0;
     }
@@ -603,27 +555,6 @@
 
         return `
           <div class="video-card" data-id="${v.id}">
-            <!-- 2 small ad slots -->
-            <div class="ad-slots">
-              <div class="ad-slot">
-                <span class="ad-label">AD 1</span>
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                </svg>
-                <span>Paste Adsterra code</span>
-              </div>
-              <div class="ad-slot">
-                <span class="ad-label">AD 2</span>
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                </svg>
-                <span>Paste Adsterra code</span>
-              </div>
-            </div>
-
-            <!-- Thumbnail -->
             <div class="thumb">
               <img src="${v.thumbnail}" alt="${v.title}" loading="lazy" />
               <div class="play-overlay">
@@ -631,8 +562,6 @@
               </div>
               <span class="duration">${v.duration}</span>
             </div>
-
-            <!-- Card body -->
             <div class="card-body">
               <div class="video-title">${v.title}</div>
               <div class="video-meta">
@@ -640,23 +569,12 @@
                 <span>⏱️ ${v.duration}</span>
                 <span class="ad-progress">📢 ${adCount}/${ADS_REQUIRED} ads viewed</span>
               </div>
-
-              <!-- Progress bar -->
               <div class="progress-bar">
                 <div class="progress-fill" style="width: ${progressPercent}%"></div>
               </div>
-
-              <!-- Button -->
               <button class="${buttonClass}" data-id="${v.id}" ${isUnlocked ? '' : ''}>
                 ${isUnlocked ? '▶️ Open Video' : '🔓 ' + buttonText}
               </button>
-
-              <!-- Player (hidden until unlocked) -->
-              <div class="player-container ${isUnlocked ? 'active' : ''}">
-                <iframe src="${isUnlocked ? v.embedUrl : 'about:blank'}" 
-                        title="${v.title}" 
-                        allowfullscreen></iframe>
-              </div>
             </div>
           </div>
         `;
@@ -676,14 +594,13 @@
       const adCount = getAdCount(videoId);
       const card = btn.closest('.video-card');
 
-      // If already unlocked, show player (already visible) - do nothing
+      // If already unlocked, open fake video overlay
       if (adCount >= ADS_REQUIRED) {
-        const player = card.querySelector('.player-container');
-        if (player) player.classList.add('active');
+        document.getElementById('videoOverlay').classList.add('active');
         return;
       }
 
-      // If button is in waiting state (disabled), ignore
+      // If button is disabled (waiting), ignore
       if (btn.disabled) return;
 
       // Disable button and start countdown
@@ -708,44 +625,66 @@
         if (secondsLeft > 0) {
           btn.innerHTML = `⏳ Wait ${secondsLeft}s...`;
         } else {
+          // Countdown finished, ad viewed
           clearInterval(countdownInterval);
-          // Increment ad count
           const newCount = adCount + 1;
           saveAdCount(videoId, newCount);
 
           if (newCount >= ADS_REQUIRED) {
-            // Unlocked!
             btn.classList.remove('btn-waiting');
             btn.classList.add('btn-success');
             btn.disabled = false;
             btn.innerHTML = '▶️ Open Video';
-            // Show player
-            const player = card.querySelector('.player-container');
-            if (player) {
-              player.classList.add('active');
-              player.querySelector('iframe').src = video.embedUrl;
-            }
-            showToast('🎉 Video unlocked! Enjoy!', 'success');
+            showToast('🎉 Video unlocked! Click Open Video.', 'success');
           } else {
-            // Still more ads needed
             btn.classList.remove('btn-waiting');
             btn.classList.add('btn-primary');
             btn.disabled = false;
             btn.innerHTML = `🔓 Watch Ad ${newCount+1}/${ADS_REQUIRED}`;
             showToast(`✅ Ad ${newCount}/${ADS_REQUIRED} viewed. ${ADS_REQUIRED-newCount} more to unlock.`, 'success');
           }
-          // Update progress bar
+          // Update progress
           const progressFill = card.querySelector('.progress-fill');
-          if (progressFill) {
-            progressFill.style.width = `${Math.min((newCount / ADS_REQUIRED) * 100, 100)}%`;
-          }
+          if (progressFill) progressFill.style.width = `${Math.min((newCount / ADS_REQUIRED) * 100, 100)}%`;
           const adProgress = card.querySelector('.ad-progress');
-          if (adProgress) {
-            adProgress.textContent = `📢 ${newCount}/${ADS_REQUIRED} ads viewed`;
-          }
+          if (adProgress) adProgress.textContent = `📢 ${newCount}/${ADS_REQUIRED} ads viewed`;
         }
       }, 1000);
+
+      // Detect if user returns before 30 seconds
+      const onVisibilityChange = () => {
+        if (document.visibilityState === 'visible' && secondsLeft > 0) {
+          // User came back too early
+          clearInterval(countdownInterval);
+          document.removeEventListener('visibilitychange', onVisibilityChange);
+          window.removeEventListener('focus', onFocus);
+          btn.classList.remove('btn-waiting');
+          btn.classList.add('btn-primary');
+          btn.disabled = false;
+          btn.innerHTML = `🔓 Unlock Video (${adCount}/${ADS_REQUIRED})`;
+          showToast('⚠️ আপনি ৩০ সেকেন্ড ads দেখেন নি। আবার unlock video বাটনে ক্লিক করুন।', 'error');
+        }
+      };
+      const onFocus = () => {
+        if (secondsLeft > 0) {
+          onVisibilityChange();
+        }
+      };
+
+      document.addEventListener('visibilitychange', onVisibilityChange);
+      window.addEventListener('focus', onFocus);
     }
+
+    // ============================================================
+    // FAKE VIDEO OVERLAY EVENTS
+    // ============================================================
+    document.getElementById('fakePlayer').addEventListener('click', function() {
+      document.getElementById('notAvailableMsg').style.display = 'block';
+    });
+    document.getElementById('closeOverlay').addEventListener('click', function() {
+      document.getElementById('videoOverlay').classList.remove('active');
+      document.getElementById('notAvailableMsg').style.display = 'none';
+    });
 
     // ============================================================
     // EVENT DELEGATION
@@ -756,7 +695,7 @@
     // INIT
     // ============================================================
     document.addEventListener('DOMContentLoaded', () => {
-      // Set hero image from config
+      // Set hero image
       const heroImg = document.querySelector('.hero img');
       if (heroImg && HERO_IMAGE_URL) heroImg.src = HERO_IMAGE_URL;
       renderVideos();
