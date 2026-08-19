@@ -395,31 +395,39 @@
       background: #2a3446;
     }
 
-    /* ========== TOAST ========== */
+    /* ========== TOAST (TOP NOTIFICATION) ========== */
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-150%);
       background: #1e293b;
       color: #fff;
-      padding: 12px 20px;
+      padding: 15px 25px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
       z-index: 10000;
-      transform: translateX(120%);
-      transition: transform 0.4s ease;
+      transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      max-width: 350px;
+      gap: 10px;
+      font-size: 1rem;
+      max-width: 90%;
+      text-align: center;
     }
     .toast.show {
-      transform: translateX(0);
+      transform: translateX(-50%) translateY(0);
     }
-    .toast.success { border-left: 4px solid var(--green); }
-    .toast.error { border-left: 4px solid var(--red); }
+    .toast.success {
+      background: rgba(16,185,129,0.15);
+      border: 2px solid var(--green);
+      color: #fff;
+    }
+    .toast.error {
+      background: rgba(239,68,68,0.15);
+      border: 2px solid var(--red);
+      color: #fff;
+    }
 
     /* ========== RESPONSIVE ========== */
     @media (max-width: 600px) {
@@ -427,6 +435,7 @@
       .video-grid { grid-template-columns: 1fr; }
       .btn { font-size: 0.85rem; padding: 10px 12px; }
       .logo { font-size: 1.4rem; }
+      .toast { font-size: 0.9rem; padding: 12px 16px; }
     }
   </style>
 </head>
@@ -449,7 +458,7 @@
   <!-- HERO SECTION -->
   <div class="hero">
     <!-- ⚠️ REPLACE src WITH YOUR i.ibb.co IMAGE LINK -->
-    <img src="https://i.ibb.co/0VzZ5yN/hero-banner.jpg" alt="All Viral Video Link Banner" />
+    <img src="https://i.ibb.co.com/Kcbf5D8z/file-0000000023408206a363d8f23d497ae4.png" alt="All Viral Video Link Banner" />
     <h1>All Viral Video Link</h1>
     <p>Watch exclusive premium videos by unlocking them with a few simple ads. No annoying pop-ups – just 5 quick ad views per video!</p>
   </div>
@@ -473,7 +482,7 @@
     <button class="close-btn" id="closeOverlay">✕ Close</button>
   </div>
 
-  <!-- TOAST -->
+  <!-- TOAST (TOP NOTIFICATION) -->
   <div class="toast" id="toast">
     <span id="toastIcon">✅</span>
     <span id="toastMessage"></span>
@@ -487,9 +496,8 @@
     /** 🔴 ADSTERRA DIRECT LINK */
     const ADSTERRA_LINK = "https://daily-earning-1.vercel.app";
 
-    /** 🔴 HERO IMAGE URL (i.ibb.co) */
-   const HERO_IMAGE_URL = "https://i.ibb.co/0VzZ5yN/hero-banner.jpg";
-
+    /* 🔴 HERO IMAGE URL (i.ibb.co) */
+    const HERO_IMAGE_URL = "https://i.ibb.co.com/Kcbf5D8z/file-0000000023408206a363d8f23d497ae4.png"
     /** ⏱️ WAIT SECONDS PER AD (30 as requested) */
     const WAIT_SECONDS = 30;
 
@@ -498,14 +506,14 @@
 
     /** 🎬 VIDEO DATA ARRAY (thumbnails from i.ibb.co) */
     const videos = [
-      { id: 1, title: "Viral Video #1: Amazing Street Magic", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "12:45", views: "2.3M views" },
-      { id: 2, title: "Viral Video #2: Epic Fail Compilation", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "08:20", views: "5.1M views" },
-      { id: 3, title: "Viral Video #3: Cute Animals", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "05:10", views: "10M views" },
-      { id: 4, title: "Viral Video #4: Extreme Sports", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "15:30", views: "1.8M views" },
-      { id: 5, title: "Viral Video #5: Cooking Hacks", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "07:55", views: "3.6M views" },
-      { id: 6, title: "Viral Video #6: Travel Vlog", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "22:15", views: "4.4M views" },
-      { id: 7, title: "Viral Video #7: Tech Review", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "18:40", views: "6.2M views" },
-      { id: 8, title: "Viral Video #8: Comedy Skit", thumbnail: "https://i.ibb.co/0VzZ5yN/hero-banner.jpg", duration: "09:25", views: "7.9M views" }
+      { id: 1, title: "Viral Video : Amazing Street Magic", thumbnail: "https://i.ibb.co.com/zVc1CjCy/IMG-20260819-234620-631.jpg", duration: "12:45", views: "10k views" },
+      { id: 2, title: "Viral Video : Epic Fail Compilation", thumbnail: "https://i.ibb.co.com/JRhgLB7t/IMG-20260819-233239-204.jpg", duration: "08:20", views: "1.7k views" },
+      { id: 3, title: "Viral Video : Cute Animals", thumbnail: "https://i.ibb.co.com/Rpy3xpwj/IMG-20260819-233512-379.jpg", duration: "05:10", views: "1.1k views" },
+      { id: 4, title: "Viral Video : Extreme Sports", thumbnail: "https://i.ibb.co.com/ycj3NXL6/IMG-20260819-234002-772.jpg", duration: "15:30", views: "5k views" },
+      { id: 5, title: "Viral Video : Cooking Hacks", thumbnail: "https://i.ibb.co.com/XZ8gmFfm/Screenshot-2026-0819-234400.jpg", duration: "07:55", views: "2.6k views" },
+      { id: 6, title: "Viral Video : Travel Vlog", thumbnail: "https://i.ibb.co.com/B2MMws33/Screenshot-20260819-234929.jpg", duration: "22:15", views: "5.1K views" },
+      { id: 7, title: "Viral Video : Tech Review", thumbnail: "https://i.ibb.co.com/jPTwx5Qc/IMG-20260819-235206-553.jpg", duration: "18:40", views: "12.3k views" },
+      { id: 8, title: "Viral Video : Comedy Skit", thumbnail: "https://i.ibb.co.com/35v40GCL/IMG-20260819-232904-202.jpg", duration: "09:25", views: "7.2k views" }
     ];
 
     // ============================================================
@@ -526,7 +534,7 @@
     }
 
     // ============================================================
-    // TOAST
+    // TOAST (TOP NOTIFICATION)
     // ============================================================
     function showToast(message, type = 'success') {
       const toast = document.getElementById('toast');
@@ -538,7 +546,7 @@
       toast.classList.add(type);
       toast.classList.add('show');
       clearTimeout(toast._timeout);
-      toast._timeout = setTimeout(() => toast.classList.remove('show'), 3500);
+      toast._timeout = setTimeout(() => toast.classList.remove('show'), 4000);
     }
 
     // ============================================================
@@ -610,7 +618,7 @@
       btn.innerHTML = `⏳ Wait ${WAIT_SECONDS}s...`;
 
       // Open Adsterra link in new tab
-      if (ADSTERRA_LINK && ADSTERRA_LINK !== "https://www.profitablecpmrate.com/YOUR_DIRECT_LINK_HERE") {
+      if (ADSTERRA_LINK && ADSTERRA_LINK !== "https://daily-earning-1.vercel.app") {
         window.open(ADSTERRA_LINK, '_blank', 'noopener,noreferrer');
         showToast('📢 Ad opened in new tab. Please wait...', 'success');
       } else {
@@ -648,6 +656,10 @@
           if (progressFill) progressFill.style.width = `${Math.min((newCount / ADS_REQUIRED) * 100, 100)}%`;
           const adProgress = card.querySelector('.ad-progress');
           if (adProgress) adProgress.textContent = `📢 ${newCount}/${ADS_REQUIRED} ads viewed`;
+
+          // Remove visibility listener after successful completion
+          document.removeEventListener('visibilitychange', onVisibilityChange);
+          window.removeEventListener('focus', onFocus);
         }
       }, 1000);
 
