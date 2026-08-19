@@ -496,8 +496,9 @@
     /** 🔴 ADSTERRA DIRECT LINK */
     const ADSTERRA_LINK = "https://daily-earning-1.vercel.app";
 
-    /* 🔴 HERO IMAGE URL (i.ibb.co) */
-    const HERO_IMAGE_URL = "https://i.ibb.co.com/Kcbf5D8z/file-0000000023408206a363d8f23d497ae4.png"
+    /** 🔴 HERO IMAGE URL (i.ibb.co) */
+    const HERO_IMAGE_URL = "https://i.ibb.co.com/Kcbf5D8z/file-0000000023408206a363d8f23d497ae4.png";
+
     /** ⏱️ WAIT SECONDS PER AD (30 as requested) */
     const WAIT_SECONDS = 30;
 
@@ -617,8 +618,8 @@
       btn.classList.add('btn-waiting');
       btn.innerHTML = `⏳ Wait ${WAIT_SECONDS}s...`;
 
-      // Open Adsterra link in new tab
-      if (ADSTERRA_LINK && ADSTERRA_LINK !== "https://daily-earning-1.vercel.app") {
+      // Open Adsterra link in new tab (fixed condition)
+      if (ADSTERRA_LINK && ADSTERRA_LINK.trim() !== "") {
         window.open(ADSTERRA_LINK, '_blank', 'noopener,noreferrer');
         showToast('📢 Ad opened in new tab. Please wait...', 'success');
       } else {
